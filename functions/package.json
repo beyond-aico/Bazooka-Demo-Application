@@ -1,0 +1,28 @@
+{
+  "name": "bazooka-dummy-backend",
+  "scripts": {
+    "lint": "echo \"Skipping lint\"",
+    "build": "tsc -p tsconfig.json",
+    "serve": "firebase emulators:start",
+    "deploy": "firebase deploy --only functions"
+  },
+  "engines": {
+    "node": "20"
+  },
+  "main": "lib/index.js",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "firebase-admin": "^12.7.0",
+    "firebase-functions": "^5.0.0",
+    "jose": "^6.1.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^20.12.7",
+    "@types/node-fetch": "^2.6.13",
+    "eslint": "^9.4.0",
+    "typescript": "^5.9.3"
+  },
+  "private": true
+}

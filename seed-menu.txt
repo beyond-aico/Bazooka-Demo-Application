@@ -1,0 +1,13 @@
+$base = "http://localhost:5001/dummyapp-b2704/us-central1/api"
+$raw = Get-Content -Raw -Path .\bazooka-menu.json | ConvertFrom-Json
+$items = $raw | ForEach-Object {
+  [pscustomobject]@{
+    title     = $_.name
+    description = $_.description
+    price     = [double]$_.price
+    category  = $_.section
+    imageUrl1 = $_.imageUrl
+  }
+}
+$body = ConvertTo-Json @{ items = $items } -Depth 6
+Invoke-RestMethod -Method Post -Uri "$base/sync/menu?replace=1" -ContentType "application/json" -Body $body

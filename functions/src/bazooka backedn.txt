@@ -1,0 +1,707 @@
+﻿===== ROOT FOLDER: src =====
+
+
+
+===== FILE: src\api.ts =====
+
+// /
+// import express from 'express';
+// import { callAssistant } from './assistantClient';
+
+// // TODO: Replace these with your real implementations
+// async function getCategories(): Promise<string[]> {
+//   // Example: return from your menu store; keep it small
+//   return ['Offers', 'Meals', 'Chicken Sandwich', 'Beef Sandwich', 'Desserts', 'Soft Drinks'];
+// }
+// async function getItemsSample(limit = 12): Promise<Array<{id: string; title?: string; title_ar?: string; category?: string; aliases?: string[]}>> {
+//   // Example: top items; include Arabic titles/aliases when you have them
+//   return [
+//     { id: '4', title: 'Sprite', category: 'Soft Drinks', title_ar: 'سبرايت', aliases: ['سبرايت', 'sprite'] },
+//     { id: '2', title: 'Classic Super Bazooka', category: 'Chicken Sandwich', title_ar: 'كلاسيك سوبر بازوكا' },
+//   ].slice(0, limit);
+// }
+// // This should call your existing cart write path
+// async function addCartItem(userId: string, itemId: string, quantity: number) {
+//   // TODO: wire to your existing `/cart` logic or Firestore service.
+//   // For emulator bring-up, we just simulate:
+//   console.log('[DEV] addCartItem', { userId, itemId, quantity });
+// }
+
+// const router = express.Router();
+
+// /**
+//  * POST /assistant/drive
+//  * Dev-only: sends a message to Assistant API, executes the returned action via your backend, and returns the effects.
+//  */
+// router.post('/assistant/drive', async (req, res) => {
+//  try {
+//     const { message, user } = req.body ?? {};
+//     const assistantRes = await callAssistant( message, user );
+
+//     const reply = assistantRes?.reply ?? '';
+//     const action = assistantRes?.action ?? null;
+
+//     const effects: any = {};
+
+//     switch (action?.type) {
+//       case 'ADD_TO_CART':
+//         effects.addToCart = {
+//           itemId: action.payload?.item,
+//           name: action.payload?.name,
+//           quantity: Number(action.payload?.quantity ?? 1)
+//         };
+//         break;
+
+//       case 'NAVIGATE_CATEGORY':
+//         effects.navigate = { category: action.payload?.category };
+//         break;
+
+//       case 'CHECKOUT':
+//         effects.checkout = { go: true };
+//         break;
+
+//       default:
+//         // no-op
+//         break;
+//     }
+
+//     return res.json({ ok: true, reply, effects });
+//   } catch (e: any) {
+//     return res.status(500).json({ ok: false, error: e?.message ?? 'assistant_failed' });
+//   }
+// });
+
+// export default router;
+
+
+
+
+
+===== FILE: src\config.ts =====
+
+import * as functions from 'firebase-functions';
+import { readFileSync, existsSync } from 'fs';
+import * as path from 'path';
+
+const DEBUG = true;
+
+function deepMerge(b: any, a: any) {
+  if (!a) return b || {};
+  b = b || {};
+  for (const k of Object.keys(a)) {
+    const v = a[k];
+    if (v && typeof v === 'object' && !Array.isArray(v)) b[k] = deepMerge(b[k], v);
+    else if (v !== undefined && v !== null) b[k] = v;
+  }
+  return b;
+}
+
+export function loadConfig() {
+  let cfg: any = {};
+  try {
+    const fx = functions as any;
+    if (typeof fx.config === 'function') cfg = fx.config() || {};
+  } catch {}
+  const fromEnv = {
+    assistant: {
+      base_url: process.env.ASSISTANT_BASE_URL,
+      jwt_secret: process.env.ASSISTANT_JWT_SECRET,
+      audience: process.env.ASSISTANT_AUDIENCE || 'assistant-api',
+      issuer: process.env.ASSISTANT_ISSUER || 'bazooka-backend',
+    },
+  };
+  cfg = deepMerge(cfg, fromEnv);
+
+  const hasEssentials = cfg?.assistant?.base_url && cfg?.assistant?.jwt_secret;
+  if (!hasEssentials) {
+    const candidates = [
+      path.join(process.cwd(), 'functions', '.runtimeconfig.json'),
+      path.join(__dirname, '..', '.runtimeconfig.json'),
+    ];
+    for (const p of candidates) {
+      try {
+        const ex = existsSync(p);
+        if (DEBUG) console.log('[config] probe', p, 'exists=', ex);
+        if (ex) {
+          const json = JSON.parse(readFileSync(p, 'utf8'));
+          cfg = deepMerge(json, cfg);
+          break;
+        }
+      } catch {}
+    }
+  }
+  return cfg;
+}
+
+
+
+
+===== FILE: src\firebase.ts =====
+
+// functions/src/firebase.ts
+import * as admin from 'firebase-admin';
+
+if (admin.apps.length === 0) {
+  admin.initializeApp();
+}
+
+export const db = admin.firestore();
+export { admin };
+
+
+
+
+===== FILE: src\index.ts =====
+
+import * as functions from 'firebase-functions';
+import express from 'express';
+import cors from 'cors';
+import routes from './http/routes';
+import { errorMiddleware } from './middleware/error';
+
+const app = express();
+app.use(cors({ origin: true }));
+app.use(express.json({ limit: '25mb' }));
+app.use(express.text({ type: 'text/*', limit: '25mb' }));
+
+app.use(routes);
+app.use(errorMiddleware);
+
+export const api = functions.https.onRequest(app);
+
+
+
+
+===== FILE: src\types.ts =====
+
+export type AssistantAction =
+  | { type: 'OPEN_CATEGORY'; payload: { category: string } }
+  | { type: 'ADD_TO_CART'; payload: { itemId: string; quantity: number; name?: string } }
+  | { type: 'BATCH_ADD_TO_CART'; payload: { items: Array<{ itemId: string; name: string; quantity: number }> } }
+  | { type: 'REMOVE_FROM_CART'; payload: { itemId: string; name?: string; quantity: number } }
+  | { type: 'CLEAR_CART'; payload: {} }
+  | { type: 'CHECKOUT'; payload?: {} }
+  | { type: 'SHOW_CART'; payload?: {} }
+  | { type: 'DESCRIBE_ITEM'; payload?: {} }
+  | { type: 'SMALL_TALK'; payload?: { intent?: string } };
+
+export interface AssistantDecision {
+  ok?: boolean;
+  reply?: string;
+  action?: AssistantAction | null;
+  effects?: any;
+  trace?: any;
+}
+
+export interface DriveRequestBody {
+  message: string;
+  user?: { id: string };
+  userId?: string;
+}
+
+
+
+===== FILE: src\assistant\execute.ts =====
+
+// src/assistant/execute.ts
+import type { AssistantAction } from '../types';
+import { findItemByIdOrTitle } from '../services/catalog';
+import { addCartItem, removeCartItem, clearCart, addCartItems } from '../services/cart';
+import { logger } from 'firebase-functions/v1';
+
+export type ExecutionResult = {
+  effects: any;
+};
+
+/**
+ * Executes a validated AssistantAction against the database.
+ * The primary job is to perform writes (add/remove from cart) and translate
+ * actions into UI effects.
+ */
+export async function executeAction(userId: string, action: AssistantAction): Promise<ExecutionResult> {
+  let effects: any = {};
+
+  logger.info(`Executing action: ${action.type} for user ${userId}`, { action });
+
+  switch (action.type) {
+    case 'ADD_TO_CART': {
+      const { itemId, quantity = 1 } = action.payload;
+      const key = (itemId || '').toString().trim();
+      if (key) {
+        const item = await findItemByIdOrTitle(key);
+        if (item) {
+          await addCartItem(userId, item, quantity);
+          // Tell the UI that the cart has changed and needs a refresh.
+          effects.cart = { updated: true };
+        } else {
+          logger.warn(`Action failed: ADD_TO_CART could not find item '${key}'`);
+        }
+      }
+      break;
+    }
+    
+     case 'BATCH_ADD_TO_CART': {
+      const { items } = action.payload;
+      const itemsToAdd: Array<{ item: any; quantity: number }> = [];
+
+      if (items && Array.isArray(items)) {
+        // Use Promise.all to find all items from the catalog in parallel
+        await Promise.all(
+          items.map(async cartItem => {
+            const { itemId, quantity = 1 } = cartItem;
+            const key = (itemId || '').toString().trim();
+            if (key) {
+              const item = await findItemByIdOrTitle(key);
+              if (item) {
+                itemsToAdd.push({ item, quantity: Number(quantity) });
+              } else {
+                logger.warn(`Action failed: BATCH_ADD_TO_CART could not find item '${key}'`);
+              }
+            }
+          })
+        );
+      }
+
+      if (itemsToAdd.length > 0) {
+        // Call the new batch function with all resolved items
+        await addCartItems(userId, itemsToAdd);
+        effects.cart = { updated: true };
+      }
+      break;
+    }
+    case 'REMOVE_FROM_CART': {
+      const { itemId, quantity = 999 } = action.payload; // Default to removing all
+      const key = (itemId || '').toString().trim();
+      if (key) {
+        const item = await findItemByIdOrTitle(key);
+        if (item) {
+          await removeCartItem(userId, item.id, quantity);
+          effects.cart = { updated: true };
+        } else {
+           logger.warn(`Action failed: REMOVE_FROM_CART could not find item '${key}'`);
+        }
+      }
+      break;
+    }
+
+    case 'CLEAR_CART': { // This could be a new action from the AI in the future
+      await clearCart(userId);
+      effects.cart = { updated: true };
+      break;
+    }
+
+    case 'OPEN_CATEGORY':
+    case 'SHOW_CART':
+    case 'CHECKOUT': {
+      // These actions are pure UI navigation. The assistant already produced
+      // the correct 'effects'. We just pass them through.
+      break;
+    }
+    
+    case 'DESCRIBE_ITEM': {
+        // This is primarily handled by the assistant's reply. The UI 'highlight' effect
+        // is passed through from the assistant's response.
+        break;
+    }
+
+    case 'SMALL_TALK':
+    default:
+      // No database-side effects for small talk.
+      break;
+  }
+
+  return { effects };
+}
+
+
+
+===== FILE: src\assistant\gateway.ts =====
+
+// src/assistant/gateway.ts
+import { createSecretKey } from 'crypto';
+import { SignJWT } from 'jose';
+import fetch from 'node-fetch';
+import { loadConfig } from '../config';
+import type { AssistantDecision, AssistantAction } from '../types';
+
+const cfg = loadConfig();
+const BASE = (cfg?.assistant?.base_url as string) || '';
+const SECRET = (cfg?.assistant?.jwt_secret as string) || '';
+const AUD = (cfg?.assistant?.audience as string) || 'assistant-api';
+const ISS = (cfg?.assistant?.issuer as string) || 'bazooka-backend';
+
+function requireConfig() {
+  if (/\/api($|\/)/i.test(BASE)) {
+    throw new Error('ASSISTANT_BASE_URL must point to the Assistant service (e.g., http://localhost:8088), not the Bazooka functions URL.');
+  }
+  if (!BASE || !SECRET) throw new Error('Assistant config missing: base_url and jwt_secret are required');
+}
+
+async function mintJwt(sub: string) {
+  const key = createSecretKey(Buffer.from(SECRET, 'utf8'));
+  const now = Math.floor(Date.now() / 1000);
+  return await new SignJWT({ app: 'bazooka-mobile' })
+    .setProtectedHeader({ alg: 'HS256', typ: 'JWT' })
+    .setIssuedAt(now)
+    .setExpirationTime(now + 300) // 5-minute expiry
+    .setIssuer(ISS)
+    .setAudience(AUD)
+    .setSubject(sub)
+    .sign(key);
+}
+
+async function postJson(url: string, token: string, body: any): Promise<any> {
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+    body: JSON.stringify(body),
+  });
+  const text = await res.text();
+  try {
+    return JSON.parse(text);
+  } catch {
+    console.error(`[ASSISTANT GATEWAY] Invalid JSON response from ${url}:`, text);
+    throw new Error(`Assistant service returned invalid JSON.`);
+  }
+}
+
+export async function callAssistantDrive(message: string, userId: string): Promise<AssistantDecision> {
+  requireConfig();
+  const token = await mintJwt(userId);
+  const base = BASE.replace(/\/+$/, '');
+  const body = { message, user: { id: userId } };
+  const url = `${base}/v1/assistant/drive`;
+
+  const rawResponse = await postJson(url, token, body);
+
+  // --- START: THIS IS THE CORRECTED LOGIC ---
+  const hasValidAction =
+    Array.isArray(rawResponse.actions) &&
+    rawResponse.actions.length > 0 &&
+    typeof rawResponse.actions[0]?.type === 'string';
+
+  const decision: AssistantDecision = {
+    ok: rawResponse.ok ?? true,
+    reply: rawResponse.reply ?? '',
+    effects: rawResponse.effects ?? {},
+    // Take the FIRST action from the array, or fall back to SMALL_TALK.
+    action: hasValidAction ? (rawResponse.actions[0] as AssistantAction) : { type: 'SMALL_TALK', payload: {} },
+    trace: { ...(rawResponse.trace || {}), hitUrl: url, actionWasValid: hasValidAction },
+  };
+  // --- END: CORRECTED LOGIC ---
+
+  return decision;
+}
+
+
+
+
+===== FILE: src\assistant\normalize.ts =====
+
+export function normalizeArabic(s: string) {
+  if (!s) return '';
+  let t = s.normalize('NFC');
+  t = t.replace(/[\u064B-\u0652]/g, ''); // diacritics
+  t = t.replace(/[أإآا]/g, 'ا').replace(/ى/g, 'ي').replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/ة/g, 'ه');
+  t = t.replace(/[۰-۹]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+  t = t.replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+  return t.trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+
+
+
+===== FILE: src\http\routes.ts =====
+
+import { Router } from 'express';
+import * as admin from 'firebase-admin';
+import { callAssistantDrive } from '../assistant/gateway';
+import { executeAction } from '../assistant/execute';
+import { logAssistantIO } from '../services/logs';
+import type { DriveRequestBody } from '../types';
+
+const db = admin.firestore();
+const router = Router();
+
+// --- Health
+router.get('/health', (_req, res) => res.status(200).json({ ok: true, service: 'bazooka-backend' }));
+
+// --- Menu (UPDATED: ordered results)
+router.get('/menu', async (req, res) => {
+  try {
+    const qCat = (req.query.category as string | undefined)?.trim();
+    let q: FirebaseFirestore.Query = db.collection('items');
+    if (qCat && qCat !== 'All Products') {
+      q = q.where('category', '==', qCat);
+    }
+
+    // Ensure deterministic ordering (and satisfy Firestore composite index rules if needed)
+    q = q.orderBy('category').orderBy('title');
+
+    const snap = await q.get();
+    res.json({ items: snap.docs.map(d => ({ id: d.id, ...d.data() })) });
+  } catch (e: any) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// --- Categories (UPDATED: sorted alphabetically)
+router.get('/categories', async (_req, res) => {
+  try {
+    const snap = await db.collection('items').get();
+    const set = new Set<string>();
+    snap.forEach(d => set.add(((d.data().category as string) ?? 'Unknown').trim()));
+
+    const sorted = Array.from(set).sort((a, b) => a.localeCompare(b));
+
+    res.json({ categories: sorted });
+  } catch (e: any) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+// --- Cart (read/write similar to your current endpoints)
+router.get('/cart', async (_req, res) => {
+  try {
+    const doc = await db.collection('carts').doc('current').get();
+    const items = doc.exists ? (doc.data()?.items ?? []) : [];
+    res.json({ items });
+  } catch (e: any) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+router.post('/cart', async (req, res) => {
+  try {
+    const items = (req.body?.items ?? []) as any[];
+    await db.collection('carts').doc('current').set({ items, timestamp: new Date() });
+    res.json({ ok: true, count: items.length });
+  } catch (e: any) {
+    res.status(500).json({ error: String(e?.message ?? e) });
+  }
+});
+
+// --- Orders (unchanged from your existing index.ts)
+router.post('/orders', async (req, res) => {
+  try {
+    const ref = await db.collection('orders').add({ ...req.body, status: 'PLACED', createdAt: new Date() });
+    res.json({ ok: true, orderId: ref.id });
+  } catch (e: any) {
+    res.status(500).json({ error: String(e?.message ?? e) });
+  }
+});
+
+router.get('/orders', async (req, res) => {
+  try {
+    const limitReq = Number(req.query.limit ?? 20);
+    const order = (String(req.query.order ?? 'desc').toLowerCase() === 'asc') ? 'asc' : 'desc';
+    let q: FirebaseFirestore.Query = db.collection('orders');
+    q = q.orderBy('createdAt', order as any).limit(Math.min(Math.max(limitReq, 1), 100));
+    const snap = await q.get();
+    res.json({ orders: snap.docs.map(d => ({ id: d.id, ...d.data() })) });
+  } catch (e: any) {
+    res.status(500).json({ error: String(e?.message ?? e) });
+  }
+});
+
+// ============= ASSISTANT DRIVER =============
+router.post('/assistant/drive', async (req, res) => {
+  const userId = (req.body as any)?.user?.id ?? 'dev-user';
+  const message = (req.body as any)?.message ?? '';
+
+  try {
+    if (!message) return res.status(400).json({ ok: false, error: 'message_required' });
+
+    // 1. Call Assistant API (via our secure gateway)
+    const decision = await callAssistantDrive(message, userId);
+    
+    // Log the interaction
+    await logAssistantIO({ userId, message, responseBody: decision });
+
+    // 2. Execute the action against our database (e.g., update cart)
+    // Guard for the case where the assistant returned no action.
+    const executionResult = decision.action
+      ? await executeAction(userId, decision.action)
+      : { effects: {} as Record<string, any> };
+
+    // 3. Merge effects: The assistant provides UI effects (nav, highlight),
+    //    and the executor provides data effects (cart updated). We combine them.
+    const finalEffects = { ...decision.effects, ...executionResult.effects };
+
+    // 4. Return the final unified response to the Flutter App
+    return res.json({
+      ok: true,
+      reply: decision.reply,
+      action: decision.action, // Pass the action for debugging/visibility on the client
+      effects: finalEffects,   // The combined effects for the UI to render
+      trace: decision.trace,
+    });
+    
+  } catch (e: any) {
+    await logAssistantIO({ userId, message, error: e });
+    console.error('[ASSISTANT DRIVE ERROR]', e);
+    return res.status(500).json({ ok: false, error: e.message || 'Assistant drive failed' });
+  }
+});
+
+export default router;
+
+
+
+===== FILE: src\middleware\auth.ts =====
+
+import { Request, Response, NextFunction } from 'express';
+
+export function readUserId(req: Request, _res: Response, next: NextFunction) {
+  (req as any).userId = req.headers['x-user-id'] || req.body?.user?.id || req.body?.userId || 'dev-user';
+  next();
+}
+
+
+
+
+===== FILE: src\middleware\error.ts =====
+
+import { Request, Response, NextFunction } from 'express';
+
+export function errorMiddleware(err: any, _req: Request, res: Response, _next: NextFunction) {
+  console.error('[error]', err);
+  res.status(500).json({ ok: false, error: String(err?.message ?? err) });
+}
+
+
+
+
+===== FILE: src\services\cart.ts =====
+
+import { db } from '../firebase';
+
+const CART_ID = 'current'; // In a real app, this would be dynamic per user.
+
+export async function getCart() {
+  const doc = await db.collection('carts').doc(CART_ID).get();
+  return doc.exists ? (doc.data()?.items ?? []) : [];
+}
+
+export async function addCartItems(userId: string, itemsToAdd: Array<{ item: any; quantity: number }>) {
+  if (!itemsToAdd || itemsToAdd.length === 0) return; // Do nothing if the list is empty
+
+  const cartRef = db.collection('carts').doc(CART_ID);
+  await db.runTransaction(async tx => {
+    const snap = await tx.get(cartRef);
+    const items: Array<{ item: any; quantity: number }> = snap.exists ? ((snap.data()?.items ?? []) as any[]) : [];
+
+    for (const { item, quantity } of itemsToAdd) {
+        if (!item || !item.id || !quantity) continue; // Skip invalid entries
+
+        const idx = items.findIndex(it => it?.item?.id === item.id);
+        if (idx >= 0) {
+            items[idx] = { ...items[idx], quantity: Number(items[idx].quantity ?? 0) + quantity };
+        } else {
+            items.push({ item, quantity });
+        }
+    }
+    tx.set(cartRef, { items, timestamp: new Date() }, { merge: true });
+  });
+}
+
+
+export async function addCartItem(userId: string, item: any, quantity: number) {
+  await addCartItems(userId, [{ item, quantity }]);
+}
+
+export async function removeCartItem(userId: string, itemId: string, quantityToRemove: number) {
+  const cartRef = db.collection('carts').doc(CART_ID);
+  await db.runTransaction(async tx => {
+    const snap = await tx.get(cartRef);
+    if (!snap.exists) return;
+
+    let items: Array<{ item: any; quantity: number }> = (snap.data()?.items ?? []) as any[];
+    const idx = items.findIndex(it => it?.item?.id === itemId);
+
+    if (idx >= 0) {
+      const currentQuantity = items[idx].quantity;
+      if (currentQuantity <= quantityToRemove) {
+        items.splice(idx, 1); // Remove item completely
+      } else {
+        items[idx].quantity -= quantityToRemove; // Decrease quantity
+      }
+      tx.update(cartRef, { items });
+    }
+  });
+}
+
+export async function clearCart(userId: string) {
+  const cartRef = db.collection('carts').doc(CART_ID);
+  await cartRef.set({ items: [], timestamp: new Date() });
+}
+
+
+
+===== FILE: src\services\catalog.ts =====
+
+import { db } from '../firebase';
+
+export async function listCategories(): Promise<string[]> {
+  const snap = await db.collection('items').get();
+  const set = new Set<string>();
+  snap.forEach(d => set.add(((d.data().category as string) ?? 'Unknown').trim()));
+  return Array.from(set);
+}
+
+export async function findItemByIdOrTitle(key: string) {
+  const items = db.collection('items');
+
+  const byId = await items.doc(key).get();
+  if (byId.exists) return { id: byId.id, ...(byId.data() as any) };
+
+  const q = await items.where('title', '==', key).limit(1).get();
+  if (!q.empty) {
+    const doc = q.docs[0];
+    return { id: doc.id, ...(doc.data() as any) };
+  }
+  return null;
+}
+
+
+
+
+===== FILE: src\services\logs.ts =====
+
+import { db } from '../firebase';
+
+export async function logAssistantIO(params: {
+  userId: string; message: string; requestBody?: any; responseBody?: any; error?: any;
+}) {
+  try {
+    const { userId, message, requestBody, responseBody, error } = params;
+    await db.collection('assistant_logs').add({
+      userId,
+      message,
+      requestBody: requestBody ?? null,
+      responseBody: responseBody ?? null,
+      error: error ? String(error?.message ?? error) : null,
+      createdAt: new Date(),
+    });
+  } catch (e) {
+    console.error('[assistant_logs] write failed:', e);
+  }
+}
+
+
+
+
+===== FILE: src\services\orders.ts =====
+
+import { db } from '../firebase';
+
+export async function createOrder(payload: any) {
+  const ref = await db.collection('orders').add({
+    ...payload,
+    status: 'PLACED',
+    createdAt: new Date(),
+  });
+  return { ok: true, orderId: ref.id };
+}
+
+

@@ -1,0 +1,8 @@
+{
+  "assistant": {
+    "audience": "assistant-api",
+    "jwt_secret": "3356de5beb75d243a50e2dcc1a9dbd3ac3ad172126bc7da1190bd16b271f03d247a9da2aa343765aff4a1ea698c9735b",
+    "issuer": "bazooka-backend",
+    "base_url": "http://localhost:8088"
+  }
+}

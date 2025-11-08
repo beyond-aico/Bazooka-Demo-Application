@@ -1,0 +1,936 @@
+[
+  {
+    "section": "Offers",
+    "name": "Exclusive offer",
+    "description": "4 pieces of fried chicken without wings + 1 bread",
+    "price": 199,
+    "imageUrl": "https://i.ibb.co/HNQrCfQ/s-1589288337544117.png"
+  },
+  {
+    "section": "Offers",
+    "name": "(Sunday.Tuesday) offer 4 Sandwiches",
+    "description": "4 ngle sandwiches (chicken or beef)",
+    "price": 299,
+    "imageUrl": "https://i.ibb.co/TMTt2p22/s-174756145962460.jpg"
+  },
+  {
+    "section": "Offers",
+    "name": "Happiness Rocket 1",
+    "description": "4 pieces of broast+1Coleslaw Medium+1bread",
+    "price": 220,
+    "imageUrl": "https://i.ibb.co/n88vkGFZ/s-1738174824652356.jpg"
+  },
+  {
+    "section": "Offers",
+    "name": "Happiness Rocket 3",
+    "description": "9 pieces of chicken - 3 coleslaw - 3 bread",
+    "price": 485,
+    "imageUrl": "https://i.ibb.co/6cyjmq8B/s-1738747858416163.jpg"
+  },
+  {
+    "section": "Offers",
+    "name": "Flash Diner",
+    "description": "3 pieces of chicken  - drink - 1 bread",
+    "price": 175,
+    "imageUrl": "https://i.ibb.co/tpcKwRdT/s-1744446942693701.jpg"
+  },
+  {
+    "section": "Offers",
+    "name": "Fire Supreme Combo",
+    "description": "Zinger super supreme sandwich+combo (fries + drink",
+    "price": 145,
+    "imageUrl": "https://i.ibb.co/wF425RZ2/s-1738172773651671.jpg"
+  },
+  
+  {
+    "section": "Offers",
+    "name": "BoomBox Single",
+    "description": "Pan Chicken Burger Single Sandwich or Beef Burger Single + Chicken Piece + Medium Coleslaw + Drink + Cup of Rice",
+    "price": 155,
+    "imageUrl": "https://i.ibb.co/b5JJyqKr/s-1738171932749994.jpg"
+  },
+  {
+    "section": "Offers",
+    "name": "Hormone Elsada ( 2 pieces)",
+    "description": "2 pieces of chicken  + cup of rice +  coleslaw",
+    "price": 140,
+    "imageUrl": "https://i.ibb.co/vN9fSKT/s-174862714180952.jpg"
+  },
+  {
+    "section": "Offers",
+    "name": "Super Crunchy Combo",
+    "description": "Super Crunchy Sandwich or big fire + 1 Fries + 1 Drink",
+    "price": 180,
+    "imageUrl": "https://i.ibb.co/rKQT2RQL/s-1738170959173455.jpg"
+  },
+  {
+    "section": "Offers",
+    "name": "Share Combo Single",
+    "description": "Single beef or chicken sandwich + 1 share beef or chicken sandwich + fries + drink",
+    "price": 190,
+    "imageUrl": "https://i.ibb.co/QF0FgFfC/s-1738169591504954.jpg"
+  },
+  {
+    "section": "Offers",
+    "name": "Double fire Combo",
+    "description": "1 double fire chicken + 1 medium fries + 1 drink",
+    "price": 199,
+    "imageUrl": "https://i.ibb.co/GQgV1wzF/s-1738407027769481.jpg"
+  },
+  
+  {
+    "section": "Offers",
+    "name": "Molook elsadaa 1 (4piece)",
+    "description": "4 pieces Chicken +1 Coleslaw + 1 rice +drink+1Bread",
+    "price": 250,
+    "imageUrl": "https://i.ibb.co/HfgkFXR0/s-1738168951981057.jpg"
+  },
+  
+  {
+    "section": "Offers",
+    "name": "Single El Sa3da",
+    "description": "2 single beef or chicken sandwiches + 2 medium fries + 2 drink",
+    "price": 280,
+    "imageUrl": "https://i.ibb.co/2YSMD5j9/s-1738167287705200.jpg"
+  },
+  {
+    "section": "Offers",
+    "name": "Duetto 1 (6 pieces)",
+    "description": "6 pieces of chicken + 2 coleslaw + 2 buns",
+    "price": 299,
+    "imageUrl": "https://i.ibb.co/5xwcRQdN/s-1738407181445661.jpg"
+  },
+  {
+    "section": "Offers",
+    "name": "Duetto 2 (4 pieces)",
+    "description": "4 pieces chicken + 4 pieces strips + 2 coleslaw +2bread",
+    "price": 299,
+    "imageUrl": "https://i.ibb.co/KcFSs1t6/s-173816783921675.jpg"
+  },
+  {
+    "section": "Offers",
+    "name": "El Sa3da Double",
+    "description": "2 sandwich of your choice, served with 2 medium french fries + 2 drink",
+    "price": 450,
+    "imageUrl": "https://i.ibb.co/JgxnxbH/s-1738168036400391.jpg"
+  },
+  {
+    "section": "Offers",
+    "name": "Lamet Elsada (8 Pieces)",
+    "description": "8 pieces of chicken -3 coleslaw midim - 3 bread",
+    "price": 435,
+    "imageUrl": "https://i.ibb.co/23PC6YKM/s-1738747230765355.jpg"
+  },
+  {
+    "section": "Offers",
+    "name": "Lamet El Sohab (10 Pieces)",
+    "description": "10 pieces of chicken - 3 coleslaw midim - 3 bread",
+    "price": 540,
+    "imageUrl": "https://i.ibb.co/RkHRZGwk/s-1738747363126575.jpg"
+  },
+  {
+    "section": "Offers",
+    "name": "Happiness Rocket 2",
+    "description": "2 burger or chicken wrap sandwiches with 2 drinks and 2 fries",
+    "price": 250,
+    "imageUrl": "https://i.ibb.co/1Y8XJ1cB/s-1745763661944255.jpg"
+  },
+  {
+    "section": "Offers",
+    "name": "Offer Fatah",
+    "description": "Broast fattah + boneless fattah + fattah strips + 3 sauce",
+    "price": 360,
+    "imageUrl": "https://i.ibb.co/9kxBmvv2/s-1745166734120574.jpg"
+  },
+  {
+    "section": "Offers",
+    "name": "Offer Koshary",
+    "description": "3 koshary",
+    "price": 320,
+    "imageUrl": "https://i.ibb.co/JR5FdyjD/s-1744977114281974.jpg"
+  },
+  {
+    "section": "Offers",
+    "name": "Tawfeer Kranchy",
+    "description": "2 pieces of fried chicken + medium basmati rice + medium coleslaw + bread",
+    "price": 129,
+    "imageUrl": "https://i.ibb.co/PJwC5Q8/s-1747901731655838.jpg"
+  },
+  {
+    "section": "Offers",
+    "name": "Tawfeer Single",
+    "description": "Single chicken sandwich or burger + drink + medium coleslaw",
+    "price": 129,
+    "imageUrl": "https://i.ibb.co/3P6w2k9/s-1747901902176465.jpg"
+  },
+  {
+    "section": "Offers",
+    "name": "Tawfeer Mesahab",
+    "description": "6 pieces of pulled chicken + medium coleslaw + 1 medium basmati rice + a cup of sauce",
+    "price": 129,
+    "imageUrl": "https://i.ibb.co/S4w5TJSP/s-174790116286725.jpg"
+  },
+  {
+    "section": "Offers",
+    "name": "Tawfeer Strips",
+    "description": "3 pieces of strips + medium coleslaw + 1 medium basmati rice + 1 bagel",
+    "price": 129,
+    "imageUrl": "https://i.ibb.co/hxvXVtGD/s-1747901050590952.jpg"
+  },
+  {
+    "section": "Offers",
+    "name": "Double Crunch",
+    "description": "6 pieces of chicken + 2 medium basmati rice + 2 medium salads + 2 bread",
+    "price": 350,
+    "imageUrl": "https://i.ibb.co/TMhNFdMk/s-1749039221118853.jpg"
+  },
+  {
+    "section": "Chicken Sandwich",
+    "name": "Chicken BBQ",
+    "description": "Crispy chicken breasts with barbecue sauce, Mealted cheese sauce, lettuce, tomatoes, pickles, fried onion rings",
+    "price": 180,
+    "imageUrl": "https://i.ibb.co/G3Vhb06b/s-1738168187193737.jpg"
+  },
+  {
+    "section": "Chicken Sandwich",
+    "name": "Chicken Ranch",
+    "description": "Crispy chicken breasts, ranch sauce, mozzarella sticks, lettuce, pickles",
+    "price": 150,
+    "imageUrl": "https://i.ibb.co/ZRJN0Yrf/s-1738169068798875.jpg"
+  },
+  {
+    "section": "Chicken Sandwich",
+    "name": "Turkish chicken",
+    "description": "Crispy chicken breasts, smoked turkey, Mealted cheese sauce, onion rings, lettuce, tomatoes, pickled cucumbers, mayonnaise.",
+    "price": 180,
+    "imageUrl": "https://i.ibb.co/mryG96n3/s-1738169888523965.jpg"
+  },
+  {
+    "section": "Chicken Sandwich",
+    "name": "Jalapeno Chicken Crispy",
+    "description": "Spicy crispy chicken breasts + jalapenos + cheddar cheese sauce + chili sauce + lettuce + tomatoes",
+    "price": 290,
+    "imageUrl": "https://i.ibb.co/TDy07NSc/s-1738575486518206.jpg"
+  },
+  {
+    "section": "Chicken Sandwich",
+    "name": "Bazooka Chicken Fire",
+    "description": "Spicy zinger chicken + chili sauce + lettuce + tomatoes + cheddar cheese sauce",
+    "price": 185,
+    "imageUrl": "https://i.ibb.co/60qt3HK7/s-1738575903624040.jpg"
+  },
+  {
+    "section": "Chicken Sandwich",
+    "name": "Chicken Burger",
+    "description": "Chicken burger (minced chicken) + lettuce + Bazooka special sauce",
+    "price": 180,
+    "imageUrl": "https://i.ibb.co/k2t9gNCT/s-1738171934559242.jpg"
+  },
+  {
+    "section": "Chicken Sandwich",
+    "name": "Crunchy Chicken Wrap",
+    "description": "Two pieces of chicken strips (regular + spicy) pepper mayo + lettuce + tomato",
+    "price": 99,
+    "imageUrl": "https://i.ibb.co/nq5SKrwf/s-1738576125235005.jpg"
+  },
+  {
+    "section": "Chicken Sandwich",
+    "name": "BIG Fire Bazooka",
+    "description": "3 pieces of spicy strips, slice of cheese, smoked turkey, jalapeno pepper, chili sauce, lettuce, tomato.",
+    "price": 175,
+    "imageUrl": "https://i.ibb.co/998n4sGD/s-1738836151723831.jpg"
+  },
+  {
+    "section": "Chicken Sandwich",
+    "name": "Bazooka Super Crunchy",
+    "description": "3 pieces of chicken strips (regular or spicy) + smoked turkey + cheese slice + mayonnaise (regular or spicy) + lettuce + tomatoes + pickled cucumbers",
+    "price": 175,
+    "imageUrl": "https://i.ibb.co/h1RM1Sw5/s-1745150518707064.jpg"
+  },
+  {
+    "section": "Chicken Sandwich",
+    "name": "Fire Super Bazooka",
+    "description": "3 pieces of chicken strips (spicy) + smoked turkey + cheese slice + mayonnaise (spicy) + lettuce + tomatoes + pickled cucumbers",
+    "price": 125,
+    "imageUrl": "https://i.ibb.co/CNt8Y8c/s-1745150752564953.jpg"
+  },
+  {
+    "section": "Chicken Sandwich",
+    "name": "Double Wrap Chicken",
+    "description": "Tortilla bread + two pieces of fillet + smoked turkey + Caesar sauce + lettuce + tomatoes + slice of cheese",
+    "price": 175,
+    "imageUrl": "https://i.ibb.co/PGrpX2fY/s-174292265288940.jpg"
+  },
+  {
+    "section": "Chicken Sandwich",
+    "name": "Wrap Msahab",
+    "description": "3 pieces of pulled chicken (spicy or regular) + a slice of cheese + lettuce + (regular Caesar sauce or hot chili sauce)",
+    "price": 99,
+    "imageUrl": "https://i.ibb.co/Q3nsTPsf/s-1744622143223532.jpg"
+  },
+  {
+    "section": "Chicken Sandwich",
+    "name": "Classic Super Bazooka",
+    "description": "ٌRegular chicken piece + smoked turkey + American cheese slice + plain mayonnaise sauce + lettuce + tomato",
+    "price": 125,
+    "imageUrl": "https://i.ibb.co/N6crfqP3/s-1748775672895993.jpg"
+  },
+  {
+    "section": "Chicken Sandwich",
+    "name": "Chicken Bomb Double",
+    "description": "Cheeseburger + Turkey + Lettuce\nAdd hot chili sauce + 2 poppers (jalapeno cheese sticks)\nOr Special Ranch + 2 mozzarella sticks\nOr Special Caesar",
+    "price": 180,
+    "imageUrl": "https://i.ibb.co/d0hF28Yj/s-1746523633836649.jpg"
+  },
+  {
+    "section": "Chicken Sandwich",
+    "name": "Chicken Bomb Single",
+    "description": "Cheeseburger + Turkey + Lettuce\nAdd hot chili sauce + 2 poppers (jalapeno cheese sticks)\nOr Special Ranch + 2 mozzarella sticks\nOr Special Caesar",
+    "price": 130,
+    "imageUrl": "https://i.ibb.co/d0hF28Yj/s-1746523633836649.jpg"
+  },
+  {
+    "section": "Beef Sandwich",
+    "name": "Sniper Burger",
+    "description": "Grilled burger + barbecue sauce + cheese slice + lettuce + cucumber + pickle + tomato + 2 fried onion rings",
+    "price": 280,
+    "imageUrl": "https://i.ibb.co/4w1cgHCY/s-1738167975859300.jpg"
+  },
+  {
+    "section": "Beef Sandwich",
+    "name": "Aphachy Burger",
+    "description": "Beef Burger + Mozzarella Sticks + Slice roast beef + slice cheese + Mayonnais Sauce + Lettuce + pickles + Tomato + Fresh Onion",
+    "price": 280,
+    "imageUrl": "https://i.ibb.co/NnpJ3gZM/s-1738576173308950.jpg"
+  },
+  {
+    "section": "Beef Sandwich",
+    "name": "Bazooka",
+    "description": "Grilled burger + jalapeno + hot chili + cheese slice + lettuce + tomato + fresh onion",
+    "price": 190,
+    "imageUrl": "https://i.ibb.co/ccs2SzhH/s-1738410714383268.jpg"
+  },
+  {
+    "section": "Beef Sandwich",
+    "name": "Big Bazooka Burger",
+    "description": "Beef burger + fresh onions + cheese slice + lettuce + tomatoes + pickles + Bazooka special sauce",
+    "price": 210,
+    "imageUrl": "https://i.ibb.co/sJJ3Bpfs/s-1738576244572386.jpg"
+  },
+  {
+    "section": "Beef Sandwich",
+    "name": "Classic Burger",
+    "description": "Burger patty + lettuce + tomato + cucumber + mayonnaise + sliced ??cheese + fresh onion",
+    "price": 120,
+    "imageUrl": "https://i.ibb.co/qM1J3M8N/s-1738165835718289.jpg"
+  },
+  {
+    "section": "Beef Sandwich",
+    "name": "Beef Burger",
+    "description": "Beef burger + cheese + ketchup + cucumber",
+    "price": 150,
+    "imageUrl": "https://i.ibb.co/PsRksw14/s-1738165561310277.jpg"
+  },
+  {
+    "section": "Beef Sandwich",
+    "name": "Wrap Burger",
+    "description": "Grilled burger + Bazooka special sauce + cheese slice + lettuce + tomatoes + fresh onions",
+    "price": 90,
+    "imageUrl": "https://i.ibb.co/N6Ppp1PB/s-1738163191641754.jpg"
+  },
+  {
+    "section": "Beef Sandwich",
+    "name": "Double Wrap Burger",
+    "description": "2 pieces of grilled burger + special bazooka sauce + lettuce + tomato + slice of cheese + fried onion rings",
+    "price": 240,
+    "imageUrl": "https://i.ibb.co/xtvP5dqJ/s-1742921706929982.jpg"
+  },
+  {
+    "section": "Family Meals",
+    "name": "Bazooka meal 6 pieces",
+    "description": "6 pieces of crispy chicken + family fries + 2 medium coleslaw + liter drink + 3 bread",
+    "price": 440,
+    "imageUrl": "https://i.ibb.co/n8jpd93Y/s-1738090693135007.jpg"
+  },
+  {
+    "section": "Family Meals",
+    "name": "Bazooka meal 9 pieces",
+    "description": "9 pieces of crispy chicken + family fries + 2 medium coleslaw + liter drink + 4 bread",
+    "price": 650,
+    "imageUrl": "https://i.ibb.co/FqgY62F9/s-1738411469735561.jpg"
+  },
+  {
+    "section": "Family Meals",
+    "name": "Bazooka meal 12 pieces",
+    "description": "12 pieces of crispy chicken + family fries + 2 medium coleslaw + liter drink + 6 bread",
+    "price": 750,
+    "imageUrl": "https://i.ibb.co/n8jpd93Y/s-1738090693135007.jpg"
+  },
+  {
+    "section": "Family Meals",
+    "name": "Bazooka meal 15 pieces",
+    "description": "15 pieces of crispy chicken + family fries + 2 medium coleslaw + liter drink + 7 bread",
+    "price": 850,
+    "imageUrl": "https://i.ibb.co/n8jpd93Y/s-1738090693135007.jpg"
+  },
+  {
+    "section": "Family Meals",
+    "name": "Bazooka meal 18 pieces",
+    "description": "18 pieces of crispy chicken + family fries + 4 medium coleslaw + liter drink + 9 bread",
+    "price": 950,
+    "imageUrl": "https://i.ibb.co/gZNQgSCL/s-174298513447082.jpg"
+  },
+  {
+    "section": "Family Meals",
+    "name": "Bazooka Strips meal 10 pieces",
+    "description": "10 pieces of strips + family fries + 4 medium coleslaw + liter drink + 4 bread",
+    "price": 475,
+    "imageUrl": "https://i.ibb.co/dwgHx79b/s-1738092400843245.jpg"
+  },
+  {
+    "section": "Family Meals",
+    "name": "Bazooka Meal 12 Pieces Mix",
+    "description": "6 crispy chicken pieces + 6 strips + family fries + 4 medium coleslaw + 1 liter drink + 6 buns",
+    "price": 650,
+    "imageUrl": "https://i.ibb.co/JFrMb0p3/s-1738092890926986.jpg"
+  },
+  {
+    "section": "Family Meals",
+    "name": "Saving Meal 9 Pieces",
+    "description": "9 pieces of crispy chicken + 3 bread",
+    "price": 490,
+    "imageUrl": "https://i.ibb.co/JRs7LVTM/s-1738093230129664.jpg"
+  },
+  {
+    "section": "Family Meals",
+    "name": "Saving Meal 12 Pieces",
+    "description": "12 pieces of crispy chicken + 3 bread",
+    "price": 600,
+    "imageUrl": "https://i.ibb.co/fzN0qXvd/s-1738093326104414.jpg"
+  },
+  {
+    "section": "Family Meals",
+    "name": "Saving Meal 15 Pieces",
+    "description": "15 pieces of crispy chicken + 3 bread",
+    "price": 700,
+    "imageUrl": "https://i.ibb.co/MyC6cBgs/s-1738093681857409.jpg"
+  },
+  {
+    "section": "Family Meals",
+    "name": "Saving Meal 18 Pieces",
+    "description": "18 pieces of crispy chicken + 3 bread",
+    "price": 820,
+    "imageUrl": "https://i.ibb.co/KTxgSXz/s-1738093815131932.jpg"
+  },
+  {
+    "section": "Meals",
+    "name": "Bazooka Golden Sniper Box",
+    "description": "Three pieces of crispy chicken + small fries + medium coleslaw + a piece of bread + a drink",
+    "price": 240,
+    "imageUrl": "https://i.ibb.co/yF4zv9MP/s-1738105691611996.jpg"
+  },
+  {
+    "section": "Bazooka Golden",
+    "name": "Bazooka Golden Variety Large",
+    "description": "Three pieces of crispy chicken + two pieces of strips + small fries + medium coleslaw + a piece of bread + a drink",
+    "price": 290,
+    "imageUrl": "https://i.ibb.co/PvbkDZzs/s-1738105605220924.jpg"
+  },
+  {
+    "section": "Bazooka Golden",
+    "name": "Bazooka Golden Large",
+    "description": "Two pieces of crispy chicken + two pieces of strips + small fries + medium coleslaw + a piece of bread + a drink",
+    "price": 240,
+    "imageUrl": "https://i.ibb.co/PvxBk9kV/s-1738105457796577.jpg"
+  },
+  {
+    "section": "Bazooka Golden",
+    "name": "Bazooka Golden Snack Box",
+    "description": "Two pieces of crispy chicken + small fries + medium coleslaw + a piece of bread + a drink",
+    "price": 165,
+    "imageUrl": "https://i.ibb.co/xtQ2yBzw/s-1738105341884774.jpg"
+  },
+  {
+    "section": "Bazooka Golden",
+    "name": "Bazooka Golden Box",
+    "description": "Four pieces of crispy chicken + small fries + medium coleslaw + a piece of bread + a drink",
+    "price": 290,
+    "imageUrl": "https://i.ibb.co/QFjdTt8z/s-1738105236248020.jpg"
+  },
+  {
+    "section": "Bazooka Golden",
+    "name": "Bazooka King Box",
+    "description": "Crispy chicken piece + chicken single sandwich + small fries + medium coleslaw + drink",
+    "price": 225,
+    "imageUrl": "https://i.ibb.co/xqWDvdwM/s-1738105165947347.jpg"
+  },
+  {
+    "section": "Bazooka Golden",
+    "name": "Bazooka Wrap Box",
+    "description": "A piece of crispy chicken + a wrap sandwich + small fries + medium coleslaw + a drink",
+    "price": 210,
+    "imageUrl": "https://i.ibb.co/dJsgPqNc/s-1738105074540651.jpg"
+  },
+  {
+    "section": "Bazooka Golden",
+    "name": "Bazooka Extreme Box",
+    "description": "3 pieces of crispy chicken + 1 rizo + medium coleslaw + drink",
+    "price": 275,
+    "imageUrl": "https://i.ibb.co/Y4G43fkx/s-1743928090294607.jpg"
+  },
+  {
+    "section": "Bazooka Golden",
+    "name": "Msahab Meal 7 Pieces",
+    "description": "7 boneless pieces + medium fries + 2 sauces (cocktail sauce + barbecue sauce) + 1 bread",
+    "price": 175,
+    "imageUrl": "https://i.ibb.co/H06Lffd/s-1738104766115433.jpg"
+  },
+  {
+    "section": "Bazooka Golden",
+    "name": "Msahab Meal 10 Pieces",
+    "description": "10 boneless pieces + medium fries + 2 sauces (cocktail sauce + barbecue sauce) + 2 bread",
+    "price": 210,
+    "imageUrl": "https://i.ibb.co/H06Lffd/s-1738104766115433.jpg"
+  },
+  {
+    "section": "Bazooka Golden",
+    "name": "Msahab Meal 14 Pieces",
+    "description": "14 pieces of boneless meat + medium fries + 2 sauces (cocktail sauce + barbecue sauce) + 2 bread",
+    "price": 260,
+    "imageUrl": "https://i.ibb.co/JXjLCGT/s-1738104687623358.jpg"
+  },
+  {
+    "section": "Bazooka Golden",
+    "name": "Bazooka Snack Box",
+    "description": "Two pieces of crispy chicken + small fries + a piece of bread",
+    "price": 125,
+    "imageUrl": "https://i.ibb.co/G485Xyjt/s-1738104546238085.jpg"
+  },
+  {
+    "section": "Bazooka Golden",
+    "name": "Bazooka Sniper",
+    "description": "3 pieces of crispy chicken + small fries + medium coleslaw + a piece of bread",
+    "price": 210,
+    "imageUrl": "https://i.ibb.co/PzCdPCWJ/s-1738104289453282.jpg"
+  },
+  {
+    "section": "Bazooka Golden",
+    "name": "Bazooka Crispy Strips",
+    "description": "3 pieces of chicken strips + small fries + medium coleslaw + a piece of bread",
+    "price": 135,
+    "imageUrl": "https://i.ibb.co/PzCdPCWJ/s-1738104289453282.jpg"
+  },
+  {
+    "section": "Bazooka Golden",
+    "name": "Bazooka Super Crispy Strips",
+    "description": "5 pieces of chicken strips + small fries + medium coleslaw + a piece of bread",
+    "price": 210,
+    "imageUrl": "https://i.ibb.co/mFMBWk11/s-1738104072163156.jpg"
+  },
+  {
+    "section": "Bazooka Golden",
+    "name": "Kids Meal",
+    "description": "piece of chicken\n2 pieces of strips or\n4 pieces of boneless\nWith fries, juice and toy",
+    "price": 130,
+    "imageUrl": "https://i.ibb.co/DHXjYz2F/s-1738103804397708.jpg"
+  },
+  {
+    "section": "Bazooka Golden",
+    "name": "Kids Meal ( Without Toy )",
+    "description": "burger sandwich or chicken sandwich or Strip piece or chicken piece\n\nWith fries, juice",
+    "price": 99,
+    "imageUrl": "https://i.ibb.co/7xbcVpXW/s-1738103653381098.jpg"
+  },
+  {
+    "section": "Extras",
+    "name": "Medium Rice",
+    "description": "Medium Bowl Rice",
+    "price": 55,
+    "imageUrl": "https://i.ibb.co/JRdCrdDV/s-1738101042863430.jpg"
+  },
+  {
+    "section": "Extras",
+    "name": "Small Rice",
+    "description": "Small Bowl Rice",
+    "price": 45,
+    "imageUrl": "https://i.ibb.co/JRdCrdDV/s-1738101042863430.jpg"
+  },
+  {
+    "section": "Extras",
+    "name": "Extra Bread",
+    "description": "",
+    "price": 6,
+    "imageUrl": "https://i.ibb.co/WWXjqT4r/s-173810096768402.jpg"
+  },
+  {
+    "section": "Extras",
+    "name": "Extra Smoked Turkey",
+    "description": "",
+    "price": 30,
+    "imageUrl": "https://i.ibb.co/C33DVKr3/s-1738100899365799.jpg"
+  },
+  {
+    "section": "Extras",
+    "name": "Extra Roast Beef",
+    "description": "",
+    "price": 30,
+    "imageUrl": "https://i.ibb.co/7xkw3M4f/s-1738100822606750.jpg"
+  },
+  {
+    "section": "Extras",
+    "name": "Extra Jalapeno",
+    "description": "",
+    "price": 30,
+    "imageUrl": "https://i.ibb.co/xSfsvYHM/s-1738100713830041.jpg"
+  },
+  {
+    "section": "Extras",
+    "name": "Pepper Mayonnaise",
+    "description": "",
+    "price": 30,
+    "imageUrl": "https://i.ibb.co/gF6qXt8b/s-1738099268412323.jpg"
+  },
+  {
+    "section": "Extras",
+    "name": "Extra Chili",
+    "description": "",
+    "price": 30,
+    "imageUrl": "https://i.ibb.co/tMTf2YXk/s-1738099679583401.jpg"
+  },
+  {
+    "section": "Extras",
+    "name": "Extra BBQ",
+    "description": "",
+    "price": 30,
+    "imageUrl": "https://i.ibb.co/d4x497vm/s-1738099589781380.jpg"
+  },
+  {
+    "section": "Extras",
+    "name": "Extra Thousand Island",
+    "description": "",
+    "price": 30,
+    "imageUrl": "https://i.ibb.co/B5YKZ4vQ/s-1738099477398621.jpg"
+  },
+  {
+    "section": "Extras",
+    "name": "Cheddar Packet",
+    "description": "",
+    "price": 10,
+    "imageUrl": "https://i.ibb.co/B2sDGZhm/s-1738578320453005.jpg"
+  },
+  {
+    "section": "Extras",
+    "name": "Extra Ranch",
+    "description": "",
+    "price": 35,
+    "imageUrl": "https://i.ibb.co/RGjyx3gT/s-1738100098311973.jpg"
+  },
+  {
+    "section": "Extras",
+    "name": "Extra Tiger Spicy Sauce",
+    "description": "",
+    "price": 30,
+    "imageUrl": "https://i.ibb.co/xK1zn8Rc/s-1738100023841606.jpg"
+  },
+  {
+    "section": "Extras",
+    "name": "Extra Bazooka",
+    "description": "",
+    "price": 35,
+    "imageUrl": "https://i.ibb.co/JW2SXYh5/s-1738099874616366.jpg"
+  },
+  {
+    "section": "Extras",
+    "name": "Extra Caesar",
+    "description": "",
+    "price": 30,
+    "imageUrl": "https://i.ibb.co/93hjhbJd/s-1738099781654668.jpg"
+  },
+  {
+    "section": "Extras",
+    "name": "Extra Sweet Chili",
+    "description": "",
+    "price": 30,
+    "imageUrl": "https://i.ibb.co/tMTf2YXk/s-1738099679583401.jpg"
+  },
+  {
+    "section": "Extras",
+    "name": "Boneless BBQ",
+    "description": "",
+    "price": 10,
+    "imageUrl": "https://i.ibb.co/d4x497vm/s-1738099589781380.jpg"
+  },
+  {
+    "section": "Extras",
+    "name": "Boneless cocktail",
+    "description": "",
+    "price": 10,
+    "imageUrl": "https://i.ibb.co/B5YKZ4vQ/s-1738099477398621.jpg"
+  },
+  {
+    "section": "Extras",
+    "name": "Extra ketchup",
+    "description": "",
+    "price": 5.7,
+    "imageUrl": "https://i.ibb.co/bM4SpGHy/s-1738099342598218.jpg"
+  },
+  {
+    "section": "Extras",
+    "name": "Extra Mayonnaise",
+    "description": "",
+    "price": 30,
+    "imageUrl": "https://i.ibb.co/gF6qXt8b/s-1738099268412323.jpg"
+  },
+  {
+    "section": "Extras",
+    "name": "Large Basmati Rice",
+    "description": "",
+    "price": 60,
+    "imageUrl": "https://i.ibb.co/HNQrCfQ/s-1589288337544117.png"
+  },
+  {
+    "section": "Extras",
+    "name": "Medium Basmati Rice",
+    "description": "",
+    "price": 45,
+    "imageUrl": "https://i.ibb.co/HNQrCfQ/s-1589288337544117.png"
+  },
+  {
+    "section": "Appetizers",
+    "name": "Medium Cheesy Fries Bomb",
+    "description": "Large fries + sauce (3 packets of cheese\n, ranch or chili)",
+    "price": 75,
+    "imageUrl": "https://i.ibb.co/1fJPcF9j/s-1738098774861363.jpg"
+  },
+  {
+    "section": "Appetizers",
+    "name": "Hot Chicken Fries Bomb Medium",
+    "description": "150g Fries + 2 pieces of spicy strips + jalapeno pieces + 3 packs of cheese + sauce of your choice (Barbecue, Ranch, Bazooka, Tiger)",
+    "price": 99,
+    "imageUrl": "https://i.ibb.co/HNQrCfQ/s-1589288337544117.png"
+  },
+  {
+    "section": "Appetizers",
+    "name": "Cheesy Bomb Jalapeno Fries Medium",
+    "description": "fries + sauce (3 packets of cheese\n, ranch, or chili) + jalapeno pieces",
+    "price": 80,
+    "imageUrl": "https://i.ibb.co/PsTjKDTT/s-1738098443621273.jpg"
+  },
+  {
+    "section": "Appetizers",
+    "name": "Mozzarella Sticks",
+    "description": "3 Fried cheese sticks + sauce of your choice (barbecue sauce, cocktail sauce)",
+    "price": 50,
+    "imageUrl": "https://i.ibb.co/zW4ZhKqb/s-1738098338496995.jpg"
+  },
+  {
+    "section": "Appetizers",
+    "name": "Large Cheese Jar",
+    "description": "",
+    "price": 95,
+    "imageUrl": "https://i.ibb.co/1J7ZxjY8/s-1738098177275619.jpg"
+  },
+  {
+    "section": "Appetizers",
+    "name": "Medium Cheese Jar",
+    "description": "",
+    "price": 65,
+    "imageUrl": "https://i.ibb.co/1J7ZxjY8/s-1738098177275619.jpg"
+  },
+  {
+    "section": "Appetizers",
+    "name": "Rizo",
+    "description": "Seasoned rice + strips + onions + sauce (Tiger Spicy or BBQ Original)",
+    "price": 95,
+    "imageUrl": "https://i.ibb.co/35Y0SYDY/s-1738097978863110.jpg"
+  },
+  {
+    "section": "Appetizers",
+    "name": "Add A Piece Of Strips",
+    "description": "",
+    "price": 60,
+    "imageUrl": "https://i.ibb.co/qFrhn8LV/s-1738097500692438.jpg"
+  },
+  {
+    "section": "Appetizers",
+    "name": "Add A Piece Of Chicken",
+    "description": "",
+    "price": 80,
+    "imageUrl": "https://i.ibb.co/b5xkLKjJ/s-173809763391592.jpg"
+  },
+  {
+    "section": "Appetizers",
+    "name": "Add A Piece Of Fillet",
+    "description": "",
+    "price": 80,
+    "imageUrl": "https://i.ibb.co/qFrhn8LV/s-1738097500692438.jpg"
+  },
+  {
+    "section": "Appetizers",
+    "name": "Onion Rings",
+    "description": "",
+    "price": 35,
+    "imageUrl": "https://i.ibb.co/4g5D8qV8/s-1738097346596354.jpg"
+  },
+  {
+    "section": "Appetizers",
+    "name": "Combo",
+    "description": "Fries + Drink",
+    "price": 60,
+    "imageUrl": "https://i.ibb.co/sJz190Jv/s-1738575293533839.jpg"
+  },
+  {
+    "section": "Appetizers",
+    "name": "Fries",
+    "description": "",
+    "price": 50,
+    "imageUrl": "https://i.ibb.co/nsn6qPhR/s-1738096644484984.jpg"
+  },
+  {
+    "section": "Appetizers",
+    "name": "Family Fries",
+    "description": "",
+    "price": 80,
+    "imageUrl": "https://i.ibb.co/nsn6qPhR/s-1738096644484984.jpg"
+  },
+  {
+    "section": "Appetizers",
+    "name": "Coleslaw",
+    "description": "",
+    "price": 35,
+    "imageUrl": "https://i.ibb.co/wZxmhTdz/s-1738096526631782.jpg"
+  },
+  {
+    "section": "Appetizers",
+    "name": "Rizo Msahab",
+    "description": "Rice + Msahab pieces + barbecue sauce (original) or tiger sauce (spicy)",
+    "price": 95,
+    "imageUrl": "https://i.ibb.co/HNQrCfQ/s-1589288337544117.png"
+  },
+  {
+    "section": "Appetizers",
+    "name": "Bomb Cheese Fries",
+    "description": "Fries + 4 packets of cheddar",
+    "price": 90,
+    "imageUrl": "https://i.ibb.co/h1tCQvsw/s-1739817669330494.jpg"
+  },
+  {
+    "section": "Appetizers",
+    "name": "Bomb Cheese Fries Jalapeno",
+    "description": "Fries + 4 packets of cheddar + jalapeno",
+    "price": 99,
+    "imageUrl": "https://i.ibb.co/TBPZrWWm/s-1738095704632507.jpg"
+  },
+  {
+    "section": "Appetizers",
+    "name": "Bomb Hot Chicken Fries",
+    "description": "250g fries + 2 pieces of spicy strips + jalapeno pieces + 3 packs of cheese + sauce of your choice (Barbecue, Ranch, Bazooka, Tiger)",
+    "price": 130,
+    "imageUrl": "https://i.ibb.co/gFB0CqkM/s-1739817781245784.jpg"
+  },
+  {
+    "section": "Appetizers",
+    "name": "Koshary",
+    "description": "Basmati rice + bread + cheddar cheese sauce + sauce (Bazooka, Ranch, or BBQ, Auger Thai) + 2 pieces of strips",
+    "price": 140,
+    "imageUrl": "https://i.ibb.co/bRKMT1Qr/s-1738095498337498.jpg"
+  },
+  {
+    "section": "Appetizers",
+    "name": "Fatah",
+    "description": "Basmati rice + (2 pieces of chicken, 5 pieces of boneless, or 3 strips) + toast bread + cheese + sauce of your choice",
+    "price": 150,
+    "imageUrl": "https://i.ibb.co/nMWFMfTJ/s-1738095298746516.jpg"
+  },
+  {
+    "section": "Appetizers",
+    "name": "Coleslaw Big",
+    "description": "",
+    "price": 80,
+    "imageUrl": "https://i.ibb.co/HNQrCfQ/s-1589288337544117.png"
+  },
+  {
+    "section": "Appetizers",
+    "name": "Koshary Medium",
+    "description": "Basmati rice + 2 strips + Toast bread + cheddar sauce + sauce of your choice (Barbecue, Ranch, Bazooka, Tiger)",
+    "price": 100,
+    "imageUrl": "https://i.ibb.co/HNQrCfQ/s-1589288337544117.png"
+  },
+  {
+    "section": "Soft Drinks",
+    "name": "Juice",
+    "description": "",
+    "price": 29,
+    "imageUrl": "https://i.ibb.co/jkJ24DjD/s-1738101973964005.jpg"
+  },
+  {
+    "section": "Soft Drinks",
+    "name": "Spiro ( Liter )",
+    "description": "",
+    "price": 50,
+    "imageUrl": "https://i.ibb.co/5X3hnyN0/s-1738101530880955.jpg"
+  },
+  {
+    "section": "Soft Drinks",
+    "name": "Spiro spats",
+    "description": "",
+    "price": 29,
+    "imageUrl": "https://i.ibb.co/FLZF6rGC/s-173810144992451.jpg"
+  },
+  {
+    "section": "Soft Drinks",
+    "name": "Big Cola",
+    "description": "",
+    "price": 29,
+    "imageUrl": "https://i.ibb.co/93w3ywh6/s-1738101392188597.jpg"
+  },
+  {
+    "section": "Soft Drinks",
+    "name": "Big Cola( Liter )",
+    "description": "",
+    "price": 50,
+    "imageUrl": "https://i.ibb.co/HNQrCfQ/s-1589288337544117.png"
+  },
+  {
+    "section": "Soft Drinks",
+    "name": "Small Water",
+    "description": "",
+    "price": 15,
+    "imageUrl": "https://i.ibb.co/5g2qPSYD/s-1738101309792892.jpg"
+  },
+  {
+    "section": "Soft Drinks",
+    "name": "Bazooka 400ml",
+    "description": "",
+    "price": 29,
+    "imageUrl": "https://i.ibb.co/HNQrCfQ/s-1589288337544117.png"
+  },
+  {
+    "section": "Soft Drinks",
+    "name": "Bazooka Liter",
+    "description": "",
+    "price": 50,
+    "imageUrl": "https://i.ibb.co/HNQrCfQ/s-1589288337544117.png"
+  },
+  {
+    "section": "Desserts",
+    "name": "Despacito Mix",
+    "description": "",
+    "price": 49,
+    "imageUrl": "https://i.ibb.co/5XVwMs1z/s-173841170875740.jpg"
+  },
+  {
+    "section": "Desserts",
+    "name": "DespacitoHazelnut",
+    "description": "",
+    "price": 49,
+    "imageUrl": "https://i.ibb.co/SXCF4Xjf/s-1738411560608073.jpg"
+  },
+  {
+    "section": "Desserts",
+    "name": "Chocolate cake",
+    "description": "",
+    "price": 49,
+    "imageUrl": "https://i.ibb.co/chBs0ZK7/s-173809910540228.jpg"
+  }
+]
