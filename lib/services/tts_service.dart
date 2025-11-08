@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'elevenlabs_tts.dart';
-import '../secrets.dart';
+//import '../secrets.dart';
 
 /// Singleton facade used across the app.
 class TtsService {
@@ -16,11 +16,11 @@ class TtsService {
     String? modelId,
   }) async {
     if (_inited) return;
-    _engine = ElevenLabsTTS(
-      apiKey: apiKey ?? Secrets.elevenLabsApiKey,
-      voiceId: voiceId ?? Secrets.elevenLabsVoiceId,
-      modelId: modelId ?? Secrets.elevenLabsModelId,
-    );
+    // _engine = ElevenLabsTTS(
+    //   apiKey: apiKey ?? Secrets.elevenLabsApiKey,
+    //   voiceId: voiceId ?? Secrets.elevenLabsVoiceId,
+    //   modelId: modelId ?? Secrets.elevenLabsModelId,
+    // );
     _inited = true;
   }
 
